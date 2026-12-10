@@ -172,6 +172,15 @@ Product backlog: [exp1-backlog.md](exp1-backlog.md). Prototype: [../src/prototyp
 | Meetings take too much of a 2 hour lab | Medium | Time-box every ceremony and do stand-ups in chat. |
 | A member is unavailable during exams | Low | Keep stories small and make sure two people know each part. |
 
+## Repository and team board
+
+- Repository: https://github.com/Vyas-Vis06/hostel-complaint-system (tag `exp1-final`)
+- Board: https://github.com/users/Vyas-Vis06/projects/1
+
+![Team board](exp1-images/team-board.jpg)
+
+*Team board with 14 user stories in Backlog and the three Experiment 1 deliverables in Done*
+
 ## AI-use declaration
 
-An AI assistant (Claude) drafted this report, its diagrams, the decision matrix and the prototype. See the lab record for the prompt.
+An AI assistant (Claude) drafted this report, its diagrams, the decision matrix and the prototype, and set up the GitHub repository and board. See the lab record for the prompt.
