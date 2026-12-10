@@ -1,15 +1,15 @@
 # Experiment 1: Process model selection
 
-## 1. Project title, team members and roles
+## 1. Project title, student and roles
 
 **Hostel Complaint and Maintenance System**
 
-| Role | Member | Responsibility |
+| Role | Held by | Responsibility |
 |---|---|---|
-| Product owner | _add name_ | Keeps requirements and scope consistent across experiments |
-| Architect | _add name_ | Leads the modelling in Modelio and draw.io |
-| Quality lead | _add name_ | Reviews every diagram against earlier ones, leads testing in Exp 9 |
-| Scrum master and repository owner | Vyas Viswanath (24BCE2085) | Runs the team board and Git repository, submits on time |
+| Product owner | Vyas Viswanath (24BCE2085) | Keeps requirements and scope consistent across experiments |
+| Architect | Vyas Viswanath (24BCE2085) | Leads the modelling in Modelio and draw.io |
+| Quality lead | Vyas Viswanath (24BCE2085) | Reviews every diagram against earlier ones, leads testing in Exp 9 |
+| Scrum master and repository owner | Vyas Viswanath (24BCE2085) | Runs the Scrum board and Git repository, submits on time |
 
 ## 2. Project description
 
@@ -38,7 +38,7 @@ The Hostel Complaint and Maintenance System is a web and mobile application for 
 
 ### Waterfall
 
-Requirements, design, coding, testing and deployment happen once, in that order. It is easy to plan and document. For our project it means the warden sees nothing until the end, so a wrong escalation rule would be found very late.
+Requirements, design, coding, testing and deployment happen once, in that order. It is easy to plan and document. For my project it means the warden sees nothing until the end, so a wrong escalation rule would be found very late.
 
 ![Waterfall model](exp1-images/model-waterfall.png)
 
@@ -54,7 +54,7 @@ The system is built in planned pieces, for example complaint logging first, then
 
 ### Prototyping
 
-A quick mock-up is shown to users to find out what they really want, then thrown away or developed further. It suits our unclear screens and escalation rules, but it is not a full plan for delivering the product.
+A quick mock-up is shown to users to find out what they really want, then thrown away or developed further. It suits the unclear screens and escalation rules, but it is not a full plan for delivering the product.
 
 ![Prototyping model](exp1-images/model-prototyping.png)
 
@@ -78,7 +78,7 @@ Work is split into fixed-length sprints, each ending in a working increment. A p
 
 ### Kanban
 
-Tasks flow across a visual board with a limit on how many can be in progress. It would suit the project after release, when bug reports arrive at random, but it gives no fixed release points to match our lab dates.
+Tasks flow across a visual board with a limit on how many can be in progress. It would suit the project after release, when bug reports arrive at random, but it gives no fixed release points to match the lab dates.
 
 ![Kanban model](exp1-images/model-kanban.png)
 
@@ -94,7 +94,7 @@ Spreadsheet: [exp1-decision-matrix.xlsx](exp1-decision-matrix.xlsx). Weighted sc
 | Early working release | 20 | 1 | 4 | 2 | 2 | 5 | 4 |
 | Frequent user feedback | 20 | 1 | 3 | 5 | 3 | 5 | 3 |
 | Risk control (escalation, notifications) | 15 | 2 | 3 | 3 | 5 | 4 | 2 |
-| Fits a small student team and lab schedule | 12 | 3 | 4 | 3 | 2 | 4 | 3 |
+| Fits one student and the lab schedule | 12 | 3 | 4 | 3 | 2 | 4 | 3 |
 | Documentation and traceability | 8 | 5 | 4 | 2 | 4 | 2 | 2 |
 | **Weighted score** | 100 | **1.71** | **3.40** | **3.37** | **3.31** | **4.49** | **3.22** |
 
@@ -129,8 +129,8 @@ Iteration length: one week, matching one lab session. Sprint 0 is used for the p
 
 | Ceremony | When | Length | Purpose |
 |---|---|---|---|
-| Sprint planning | Start of each lab session | 15 min | Pick backlog items and assign an owner to each card |
-| Stand-up | Monday, Wednesday, Friday (chat) | 5 min | What was done, what is next, what is blocked |
+| Sprint planning | Start of each lab session | 15 min | Pick the backlog items for the week |
+| Stand-up | Monday, Wednesday, Friday | 5 min | A written note of what was done, what is next and what is blocked |
 | Sprint review | End of the lab session | 15 min | Show the increment or diagram and note feedback |
 | Retrospective | After the review | 10 min | One thing to keep, one thing to change |
 | Backlog refinement | Mid-week | 20 min | Split large stories and re-order priorities |
@@ -152,7 +152,7 @@ Definition of done:
 
 - The item meets its acceptance criteria.
 - Diagrams from Experiments 3 to 8 that the item affects are updated.
-- One other person has reviewed the pull request.
+- I have reviewed the pull request against this list.
 - Files are exported, committed with a clear message, and the card is moved to Done.
 
 Product backlog: [exp1-backlog.md](exp1-backlog.md). Prototype: [../src/prototype.html](../src/prototype.html).
@@ -163,23 +163,23 @@ Product backlog: [exp1-backlog.md](exp1-backlog.md). Prototype: [../src/prototyp
 
 ## 8. Risks and how they will be reduced
 
-| Risk | Likelihood | How we reduce it |
+| Risk | Likelihood | How I will reduce it |
 |---|---|---|
 | Documentation falls behind, which is Scrum's usual weak point | Medium | Updating the affected diagrams is part of the definition of done. |
-| Scope keeps growing as wardens suggest features | High | New ideas go to the backlog. Only the product owner can move one into a sprint, and never mid-sprint. |
+| Scope keeps growing as wardens suggest features | High | New ideas go to the backlog. I only move one into a sprint at planning, never mid-sprint. |
 | Escalation timer fails silently | Medium | Build it early, write unit tests with a fake clock, and log every escalation. |
 | SMS or email service is down | Medium | Show the alert inside the app as well and retry failed messages. |
-| Meetings take too much of a 2 hour lab | Medium | Time-box every ceremony and do stand-ups in chat. |
-| A member is unavailable during exams | Low | Keep stories small and make sure two people know each part. |
+| Meetings take too much of a 2 hour lab | Medium | Time-box every ceremony and keep stand-ups to a written note. |
+| Exams leave no time, and nobody else can take over | Low | Keep stories small and move unfinished ones back to the backlog. |
 
-## Repository and team board
+## Repository and project board
 
 - Repository: https://github.com/Vyas-Vis06/hostel-complaint-system (tag `exp1-final`)
 - Board: https://github.com/users/Vyas-Vis06/projects/1
 
-![Team board](exp1-images/team-board.jpg)
+![Project board](exp1-images/team-board.jpg)
 
-*Team board with 14 user stories in Backlog and the three Experiment 1 deliverables in Done*
+*Project board with 14 user stories in Backlog and the three Experiment 1 deliverables in Done*
 
 ## AI-use declaration
 
