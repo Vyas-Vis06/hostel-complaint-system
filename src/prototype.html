@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostelCare - Sprint 0 prototype</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f2f4f7;color:#1d2430}
+  header{background:#1f3a5f;color:#fff;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+  nav a{color:#cfe0f5;margin-left:18px;text-decoration:none;padding-bottom:4px}
+  nav a.on{color:#fff;border-bottom:3px solid #ffb347}
+  main{padding:20px 24px;max-width:940px;margin:auto}
+  .card{background:#fff;border:1px solid #d8dde5;border-radius:8px;padding:16px;margin-bottom:16px}
+  h2{margin:0 0 12px;font-size:18px}
+  label{display:inline-block;margin:0 12px 10px 0;font-size:13px}
+  input,select{display:block;padding:7px;border:1px solid #b9c1cc;border-radius:5px;margin-top:3px;font:inherit}
+  button{padding:7px 14px;border:0;border-radius:5px;background:#1f3a5f;color:#fff;cursor:pointer;font:inherit}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid #e4e8ee}
+  .tag{padding:2px 9px;border-radius:10px;font-size:12px;background:#e4e8ee}
+  .Assigned{background:#dbeafe}.Resolved{background:#d7f2dc}.Escalated{background:#ffd6d1;font-weight:600}
+</style>
+</head>
+<body>
+<header><strong>HostelCare</strong>
+<nav><a href="#student">Student</a><a href="#warden">Warden</a><a href="#staff">Maintenance</a></nav></header>
+<main id="app"></main>
+<script>
+// Throwaway Sprint 0 prototype: data lives in memory, no login.
+const LIMIT = {Electrical: 24, Plumbing: 24, Carpentry: 72, Internet: 48}; // hours
+const STAFF = ['Ravi (electrician)', 'Kumar (plumber)', 'Selvam (carpenter)'];
+let list = [
+  {id: 101, room: 'Q-412', cat: 'Plumbing',   text: 'Washroom tap leaking',   age: 30, who: '', state: 'Open'},
+  {id: 102, room: 'Q-208', cat: 'Electrical', text: 'Ceiling fan not working', age: 5,  who: STAFF[0], state: 'Assigned'},
+  {id: 103, room: 'Q-515', cat: 'Carpentry',  text: 'Cupboard door broken',   age: 20, who: '', state: 'Open'},
+  {id: 104, room: 'Q-101', cat: 'Internet',   text: 'No Wi-Fi in room',       age: 51, who: '', state: 'Open'},
+];
+
+const status = c => c.state !== 'Resolved' && c.age > LIMIT[c.cat] ? 'Escalated' : c.state;
+console.assert(status({state:'Open', cat:'Plumbing', age:25}) === 'Escalated', 'overdue must escalate');
+console.assert(status({state:'Open', cat:'Plumbing', age:24}) === 'Open', 'on the limit is not overdue');
+console.assert(status({state:'Resolved', cat:'Plumbing', age:99}) === 'Resolved', 'resolved never escalates');
+
+const esc = s => s.replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const tag = c => `<span class="tag ${status(c)}">${status(c)}</span>`;
+const table = (heads, rows) => `<table><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr>${rows.join('')}</table>`;
+
+const views = {
+  student: () => `
+    <div class="card"><h2>Raise a complaint</h2>
+    <form onsubmit="add(event)">
+      <label>Room<input name="room" required value="Q-412"></label>
+      <label>Category<select name="cat">${Object.keys(LIMIT).map(k => `<option>${k}</option>`).join('')}</select></label>
+      <label>Problem<input name="text" required size="34" placeholder="Describe the problem"></label>
+      <button>Submit</button>
+    </form></div>
+    <div class="card"><h2>Complaint status</h2>${table(['ID','Room','Category','Problem','Status'],
+      list.map(c => `<tr><td>#${c.id}</td><td>${esc(c.room)}</td><td>${c.cat}</td><td>${esc(c.text)}</td><td>${tag(c)}</td></tr>`))}</div>`,
+  warden: () => `
+    <div class="card"><h2>Block Q queue (${list.filter(c => status(c) === 'Escalated').length} escalated)</h2>${table(['ID','Problem','Open for','Limit','Status','Assign to'],
+      [...list].sort((a, b) => (LIMIT[a.cat] - a.age) - (LIMIT[b.cat] - b.age)).map(c => `<tr><td>#${c.id}</td><td>${esc(c.text)}</td><td>${c.age} h</td><td>${LIMIT[c.cat]} h</td><td>${tag(c)}</td>
+      <td><select onchange="assign(${c.id}, this.value)"><option value="">Choose</option>${STAFF.map(s => `<option ${s === c.who ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`))}</div>`,
+  staff: () => `
+    <div class="card"><h2>My assigned jobs</h2>${table(['ID','Room','Problem','Worker','Status',''],
+      list.filter(c => c.who).map(c => `<tr><td>#${c.id}</td><td>${esc(c.room)}</td><td>${esc(c.text)}</td><td>${c.who}</td><td>${tag(c)}</td>
+      <td>${c.state === 'Resolved' ? '' : `<button onclick="resolve(${c.id})">Mark resolved</button>`}</td></tr>`))}</div>`,
+};
+
+function render() {
+  const v = views[location.hash.slice(1)] ? location.hash.slice(1) : 'student';
+  document.getElementById('app').innerHTML = views[v]();
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + v));
+}
+function add(e) {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  list.push({id: 101 + list.length, room: f.get('room'), cat: f.get('cat'), text: f.get('text'), age: 0, who: '', state: 'Open'});
+  render();
+}
+function assign(id, who) { const c = list.find(x => x.id === id); c.who = who; c.state = who ? 'Assigned' : 'Open'; render(); }
+function resolve(id) { list.find(x => x.id === id).state = 'Resolved'; render(); }
+addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
